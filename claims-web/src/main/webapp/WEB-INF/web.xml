@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://java.sun.com/xml/ns/javaee" version="3.0">
+  <display-name>Harborview Claims</display-name>
+
+  <context-param>
+    <param-name>servicesBaseUrl</param-name>
+    <param-value>http://hv-app-01:8080/claims-services</param-value>
+  </context-param>
+  <context-param>
+    <param-name>servicesApiKey</param-name>
+    <param-value>hv-internal-2016-sample-key</param-value>
+  </context-param>
+
+  <servlet>
+    <servlet-name>claims</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>claims</servlet-name>
+    <url-pattern>/</url-pattern>
+  </servlet-mapping>
+
+  <!-- Sessions live in Tomcat's memory for eight hours; the cookie is readable by scripts and sent over plain HTTP. -->
+  <session-config>
+    <session-timeout>480</session-timeout>
+    <cookie-config>
+      <http-only>false</http-only>
+      <secure>false</secure>
+    </cookie-config>
+  </session-config>
+</web-app>
